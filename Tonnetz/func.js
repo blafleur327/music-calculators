@@ -1767,27 +1767,26 @@ const PareidoliaB = {
 }
 
 document.addEventListener('DOMContentLoaded',() => {
-    D = window.D;
-    D = new LatticeManager('drawing','Triadic');
+    window.D = new LatticeManager('drawing','Triadic');
     // D.buildLattice();
     /**
      * Nested Dropdown...
      */
     Y = new MyDropdown('universe','Tuning System',() => {
-        D.tuning = Y.value;
+        window.D.tuning = Y.value;
         document.querySelector('#tuning').textContent = `${Y.value}`;
         document.querySelector('#structure').innerHTML = '';
             Z = new MyDropdown('structure','Layout',() => {
-                if (D.tuning == '12-EDO' && Z.value.name == 'Triadic') {
+                if (window.D.tuning == '12-EDO' && Z.value.name == 'Triadic') {
                     document.querySelector('#tBox').classList.remove('void');
                 }
                 else {
                     document.querySelector('#tBox').classList.add('void');
                 }
-                D.structure = Z.value;
-                D.buildLattice();
+                window.D.structure = Z.value;
+                window.D.buildLattice();
             });
-        Object.entries(TonnetzStructure[D.tuning]).forEach(([key,value]) => {
+        Object.entries(TonnetzStructure[window.D.tuning]).forEach(([key,value]) => {
             Z.addOption(key,value,`<${value.axes}>`);
         })
         Z.construct();
@@ -1825,14 +1824,14 @@ document.addEventListener('DOMContentLoaded',() => {
     let inp = document.querySelector('#tBox > input');
     inp.addEventListener('keydown',(event) => {
         if (event.key == 'Enter') {
-            if (D.selectedTriad !== null) {
-                console.log(`Cycle Start: ${D.selectedTriad}`);
+            if (window.D.selectedTriad !== null) {
+                console.log(`Cycle Start: ${window.D.selectedTriad}`);
                 /**
                  * If chain isn't drawn, draw it now.
                  */
-                if (inp.value !== D.chain) {
-                    D.chain = inp.value;
-                    D.highlightCycle(D.selectedTriad,...uttJoiner(D.chain));
+                if (inp.value !== window.D.chain) {
+                    window.D.chain = inp.value;
+                    window.D.highlightCycle(window.D.selectedTriad,...uttJoiner(window.D.chain));
                 }
                 /**
                  * If chain already drawn, don't change anything.
