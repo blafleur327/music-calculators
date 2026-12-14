@@ -1767,7 +1767,8 @@ const PareidoliaB = {
 }
 
 document.addEventListener('DOMContentLoaded',() => {
-    window.D = new LatticeManager('drawing','Triadic');
+    D = window.D;
+    D = new LatticeManager('drawing','Triadic');
     // D.buildLattice();
     /**
      * Nested Dropdown...
