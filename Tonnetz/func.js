@@ -1175,7 +1175,7 @@ function HexNode (parent,name,center,numPoints = 6,length = 30) {
  * @param {array} coordinate [x,y]
  * @param {string} name
  */
-function Vertex (parent = D,coordinate,name) {
+function Vertex (parent = window.D,coordinate,name) {
     this.constituents = [];
     this.selected = false;
     this.name = name;
